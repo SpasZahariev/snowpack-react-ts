@@ -72,7 +72,7 @@ test('generated HTML has its own escaped metadata and asset paths', async () => 
     '<title>Queues: a &lt;short&gt; intro | Spas Zahariev</title>',
   );
   expect(html).toContain(
-    'rel="canonical" href="https://spaszahariev.com/blog/queues/"',
+    'rel="canonical" href="https://spaszah.site/blog/queues/"',
   );
   expect(html).toContain('href="../../styles.css"');
   expect(html).toContain('data-slug="queues"');

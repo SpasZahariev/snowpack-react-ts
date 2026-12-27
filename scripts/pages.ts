@@ -1,4 +1,4 @@
-const SITE_URL = "https://spaszahariev.com";
+const SITE_URL = "https://spaszah.site";
 
 interface PageOptions {
   page: "home" | "blog" | "post";
@@ -46,6 +46,7 @@ export function renderPage(template: string, { page, root, slug, title, descript
     setMeta(`property="${network}:title"`, fullTitle);
     setMeta(`property="${network}:description"`, escapeHtml(description ?? ""));
     setMeta(`property="${network}:url"`, url);
+    setMeta(`property="${network}:image"`, `${SITE_URL}/images/me/just-head.png`);
   }
   if (page === "post") setMeta('property="og:type"', "article");
   return html;
