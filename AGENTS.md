@@ -230,6 +230,13 @@ test('describes what it tests', () => {
 4. Use Tailwind classes for styling
 5. Add images to `optimised-images/lossful/images/project-name/`
 
+### Adding a Blog Post
+
+1. Create `src/content/blog/<slug>.md` with `title`, `date` (YYYY-MM-DD), `description` and optional comma-separated `tags` in the frontmatter
+2. Import it and add it to `SOURCES` in `src/content/blog/index.ts`
+3. Put images and SVG diagrams in `public/images/blog/` and embed them with `![alt text](../../images/blog/<name>.svg)`
+4. `bun run build` generates `/blog/<slug>/` with its own metadata (`scripts/pages.ts`)
+
 ### Adding Dependencies
 
 ```bash

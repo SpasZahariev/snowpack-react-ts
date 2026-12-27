@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="527" viewBox="0 0 460 404" font-family="'Open Sans', system-ui, sans-serif">
+  <rect x="0.5" y="0.5" width="459" height="403" rx="10" fill="#1e2030" stroke="#363a4f"/>
+  <rect x="20" y="18" width="14" height="14" rx="3" fill="#c6a0f6"/>
+  <text x="40" y="30" fill="#a5adcb" font-size="14">from vector search</text>
+  <rect x="200" y="18" width="14" height="14" rx="3" fill="#f5bde6"/>
+  <text x="220" y="30" fill="#a5adcb" font-size="14">from BM25</text>
+  <text x="20" y="64" fill="#cad3f5" font-size="15" font-weight="600">k = 60</text>
+  <text x="28" y="92" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">C</text>
+  <rect x="46" y="76" width="152.5" height="22" rx="3" fill="#c6a0f6"/>
+  <rect x="198.5" y="76" width="157.5" height="22" rx="3" fill="#f5bde6"/>
+  <text x="440" y="92" fill="#a5adcb" font-size="14" text-anchor="end">0.0323</text>
+  <text x="28" y="120" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">B</text>
+  <rect x="46" y="104" width="155" height="22" rx="3" fill="#c6a0f6"/>
+  <rect x="201" y="104" width="152.5" height="22" rx="3" fill="#f5bde6"/>
+  <text x="440" y="120" fill="#a5adcb" font-size="14" text-anchor="end">0.0320</text>
+  <text x="28" y="148" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <rect x="46" y="132" width="157.5" height="22" rx="3" fill="#c6a0f6"/>
+  <text x="440" y="148" fill="#a5adcb" font-size="14" text-anchor="end">0.0164</text>
+  <text x="28" y="176" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">E</text>
+  <rect x="46" y="160" width="155" height="22" rx="3" fill="#f5bde6"/>
+  <text x="440" y="176" fill="#a5adcb" font-size="14" text-anchor="end">0.0161</text>
+  <text x="28" y="204" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">D</text>
+  <rect x="46" y="188" width="150.1" height="22" rx="3" fill="#c6a0f6"/>
+  <text x="440" y="204" fill="#a5adcb" font-size="14" text-anchor="end">0.0156</text>
+  <text x="20" y="242" fill="#cad3f5" font-size="15" font-weight="600">k = 0</text>
+  <text x="28" y="270" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">C</text>
+  <rect x="46" y="254" width="77.5" height="22" rx="3" fill="#c6a0f6"/>
+  <rect x="123.5" y="254" width="232.5" height="22" rx="3" fill="#f5bde6"/>
+  <text x="440" y="270" fill="#a5adcb" font-size="14" text-anchor="end">1.3333</text>
+  <text x="28" y="298" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">A</text>
+  <rect x="46" y="282" width="232.5" height="22" rx="3" fill="#c6a0f6"/>
+  <text x="440" y="298" fill="#a5adcb" font-size="14" text-anchor="end">1.0000</text>
+  <text x="28" y="326" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">B</text>
+  <rect x="46" y="310" width="116.2" height="22" rx="3" fill="#c6a0f6"/>
+  <rect x="162.2" y="310" width="77.5" height="22" rx="3" fill="#f5bde6"/>
+  <text x="440" y="326" fill="#a5adcb" font-size="14" text-anchor="end">0.8333</text>
+  <text x="28" y="354" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">E</text>
+  <rect x="46" y="338" width="116.2" height="22" rx="3" fill="#f5bde6"/>
+  <text x="440" y="354" fill="#a5adcb" font-size="14" text-anchor="end">0.5000</text>
+  <text x="28" y="382" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">D</text>
+  <rect x="46" y="366" width="58.1" height="22" rx="3" fill="#c6a0f6"/>
+  <text x="440" y="382" fill="#a5adcb" font-size="14" text-anchor="end">0.2500</text>
+</svg>

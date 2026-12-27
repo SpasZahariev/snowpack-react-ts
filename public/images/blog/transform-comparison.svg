@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="433" viewBox="0 0 460 332" font-family="'Open Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c6a0f6"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="459" height="331" rx="10" fill="#1e2030" stroke="#363a4f"/>
+  <text x="20" y="34" fill="#c6a0f6" font-size="15" font-weight="600">Without TRANSFORM</text>
+  <rect x="20" y="46" width="120" height="50" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="80" y="76" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Training rows</text>
+  <path d="M140 71 L168 71" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="170" y="46" width="120" height="50" rx="8" fill="#1e2030" stroke="#5b6078" stroke-dasharray="4 4"/>
+  <text x="230" y="67" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Feature SQL</text>
+  <text x="230" y="85" fill="#a5adcb" font-size="13" text-anchor="middle">copy 1</text>
+  <path d="M290 71 L318 71" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="320" y="46" width="120" height="50" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="380" y="76" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Model</text>
+  <rect x="20" y="108" width="120" height="50" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="80" y="138" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">New rows</text>
+  <path d="M140 133 L168 133" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="170" y="108" width="120" height="50" rx="8" fill="#1e2030" stroke="#5b6078" stroke-dasharray="4 4"/>
+  <text x="230" y="129" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Feature SQL</text>
+  <text x="230" y="147" fill="#a5adcb" font-size="13" text-anchor="middle">copy 2</text>
+  <path d="M290 133 L318 133" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="320" y="108" width="120" height="50" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="380" y="138" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Model</text>
+  <text x="20" y="196" fill="#c6a0f6" font-size="15" font-weight="600">With TRANSFORM</text>
+  <rect x="20" y="212" width="120" height="42" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="80" y="238" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Training rows</text>
+  <rect x="20" y="266" width="120" height="42" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="80" y="292" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">New rows</text>
+  <path d="M140 233 L188 252" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M140 287 L188 268" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="178" y="208" width="262" height="104" rx="10" fill="none" stroke="#f5bde6"/>
+  <text x="309" y="230" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">Model</text>
+  <rect x="190" y="240" width="126" height="54" rx="8" fill="#363a4f" stroke="#f5bde6"/>
+  <text x="253" y="263" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">TRANSFORM</text>
+  <text x="253" y="281" fill="#a5adcb" font-size="13" text-anchor="middle">the only copy</text>
+  <path d="M316 267 L340 267" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="342" y="240" width="88" height="54" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="386" y="272" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">Weights</text>
+</svg>

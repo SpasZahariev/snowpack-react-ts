@@ -2,6 +2,8 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, cpSync, rmSync } from "fs";
 import { join } from "path";
+import { POSTS } from "../src/content/blog";
+import { renderPage } from "./pages";
 
 const BUILD_DIR = join(process.cwd(), "build");
 
@@ -65,6 +67,7 @@ const buildResult = await Bun.build({
   target: "browser",
   format: "iife",
   sourcemap: "none",
+  loader: { ".md": "text" },
 });
 
 if (!buildResult.success) {
@@ -160,19 +163,29 @@ if (!existsSync(HTML_TEMPLATE)) {
   process.exit(1);
 }
 
-let html = readFileSync(HTML_TEMPLATE, "utf-8");
+const template = readFileSync(HTML_TEMPLATE, "utf-8");
 
-// Inject the CSS link in <head>
-const cssLink = '  <link rel="stylesheet" href="styles.css">\n</head>';
-html = html.replace("</head>", cssLink);
+function writePage(dir: string, html: string) {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html, "utf-8");
+}
 
-// Inject the bundle script before closing </body> tag
-const scriptTag = '  <script src="myMegaBundle.js"></script>\n</body>';
-html = html.replace("</body>", scriptTag);
-
-// Write the final HTML
-const outputHtml = join(BUILD_DIR, "index.html");
-writeFileSync(outputHtml, html, "utf-8");
+writePage(BUILD_DIR, renderPage(template, { page: "home", root: "" }));
+writePage(
+  join(BUILD_DIR, "blog"),
+  renderPage(template, {
+    page: "blog",
+    root: "../",
+    title: "Blog",
+    description: "Programming notes and learnings by Spas Zahariev",
+  }),
+);
+for (const { slug, title, description } of POSTS) {
+  writePage(
+    join(BUILD_DIR, "blog", slug),
+    renderPage(template, { page: "post", root: "../../", slug, title, description }),
+  );
+}
 
 console.log("HTML generated successfully");
 console.log(`\nBuild complete! Output directory: ${BUILD_DIR}`);

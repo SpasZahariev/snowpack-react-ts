@@ -156,6 +156,29 @@
     @apply no-underline text-inherit;
   }
 
+  /* Rendered markdown of a blog post */
+  .post-body {
+    @apply text-subtext1 leading-relaxed;
+    overflow-wrap: break-word;
+
+    h2 { @apply text-2xl font-semibold text-mauve mt-10 mb-3; }
+    h3 { @apply text-xl font-semibold text-mauve mt-8 mb-2; }
+    p { @apply my-4; }
+    a { @apply text-pink underline underline-offset-4 hover:text-mauve; }
+    strong { @apply text-text; }
+    ul { @apply list-disc pl-6 my-4; }
+    ol { @apply list-decimal pl-6 my-4; }
+    li { @apply my-1.5; }
+    blockquote { @apply border-l-2 border-mauve pl-4 my-6 text-subtext0; }
+    code { @apply bg-surface0 text-rosewater rounded px-1.5 py-0.5 text-[0.85em]; }
+    pre { @apply bg-mantle border border-surface0 rounded-lg p-4 my-6 overflow-x-auto text-sm; }
+    pre code { @apply bg-transparent text-text p-0 text-[1em]; }
+    img { @apply block mx-auto my-6 max-w-full h-auto; }
+    table { @apply block overflow-x-auto my-6 text-[1rem]; }
+    th { @apply text-left text-text border-b border-surface2 px-3 py-2; }
+    td { @apply border-b border-surface0 px-3 py-2; }
+  }
+
   .embla {
     width: 100%;
   }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="277" viewBox="0 0 460 212" font-family="'Open Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c6a0f6"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="459" height="211" rx="10" fill="#1e2030" stroke="#363a4f"/>
+  <text x="20" y="34" fill="#c6a0f6" font-size="15" font-weight="600">First pass only</text>
+  <rect x="20" y="46" width="110" height="38" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="75" y="70" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">read + map</text>
+  <path d="M130 65 L158 65" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="160" y="46" width="90" height="38" rx="8" fill="#363a4f" stroke="#f5bde6"/>
+  <text x="205" y="70" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">cache</text>
+  <path d="M205 84 L205 106 L65 106 L65 150" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="136" fill="#c6a0f6" font-size="15" font-weight="600" text-anchor="end">Every epoch</text>
+  <rect x="20" y="152" width="90" height="38" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="65" y="176" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">shuffle</text>
+  <rect x="130" y="152" width="90" height="38" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="175" y="176" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">repeat</text>
+  <rect x="240" y="152" width="90" height="38" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="285" y="176" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">batch</text>
+  <rect x="350" y="152" width="90" height="38" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="395" y="176" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">prefetch</text>
+  <path d="M110 171 L128 171" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220 171 L238 171" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M330 171 L348 171" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

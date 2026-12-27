@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="660" viewBox="0 0 460 506" font-family="'Open Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c6a0f6"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="459" height="505" rx="10" fill="#1e2030" stroke="#363a4f"/>
+  <rect x="20" y="20" width="420" height="56" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="34" y="43" fill="#cad3f5" font-size="15" font-weight="600">Are the Pods running?</text>
+  <text x="34" y="64" fill="#f5bde6" font-size="14" font-weight="600">No:</text>
+  <text x="62" y="64" fill="#a5adcb" font-size="14">describe the Pod, then read its logs</text>
+  <path d="M46 76 L46 104" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="96" fill="#c6a0f6" font-size="14">yes</text>
+  <rect x="20" y="106" width="420" height="56" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="34" y="129" fill="#cad3f5" font-size="15" font-weight="600">Are they ready?</text>
+  <text x="34" y="150" fill="#f5bde6" font-size="14" font-weight="600">No:</text>
+  <text x="62" y="150" fill="#a5adcb" font-size="14">check the readiness probe</text>
+  <path d="M46 162 L46 190" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="182" fill="#c6a0f6" font-size="14">yes</text>
+  <rect x="20" y="192" width="420" height="56" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="34" y="215" fill="#cad3f5" font-size="15" font-weight="600">Does the Service have endpoints?</text>
+  <text x="34" y="236" fill="#f5bde6" font-size="14" font-weight="600">No:</text>
+  <text x="62" y="236" fill="#a5adcb" font-size="14">compare its selector with the Pod labels</text>
+  <path d="M46 248 L46 276" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="268" fill="#c6a0f6" font-size="14">yes</text>
+  <rect x="20" y="278" width="420" height="56" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="34" y="301" fill="#cad3f5" font-size="15" font-weight="600">From inside, does curl to the Pod IP work?</text>
+  <text x="34" y="322" fill="#f5bde6" font-size="14" font-weight="600">No:</text>
+  <text x="62" y="322" fill="#a5adcb" font-size="14">check the app, its port and NetworkPolicies</text>
+  <path d="M46 334 L46 362" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="354" fill="#c6a0f6" font-size="14">yes</text>
+  <rect x="20" y="364" width="420" height="56" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="34" y="387" fill="#cad3f5" font-size="15" font-weight="600">From inside, does curl to the Service work?</text>
+  <text x="34" y="408" fill="#f5bde6" font-size="14" font-weight="600">No:</text>
+  <text x="62" y="408" fill="#a5adcb" font-size="14">check port and targetPort</text>
+  <path d="M46 420 L46 448" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="58" y="440" fill="#c6a0f6" font-size="14">yes</text>
+  <rect x="20" y="450" width="420" height="38" rx="8" fill="#363a4f" stroke="#f5bde6"/>
+  <text x="230" y="474" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">Look further out: node port, firewall, Ingress</text>
+</svg>

@@ -7,6 +7,10 @@ auto = true
 # Use exact versions from package.json
 exact = false
 
+[loader]
+# Blog posts are imported as raw markdown
+".md" = "text"
+
 [test]
 # Test configuration
 timeout = 30000

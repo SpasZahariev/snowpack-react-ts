@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="303" viewBox="0 0 460 232" font-family="'Open Sans', system-ui, sans-serif">
+  <rect x="0.5" y="0.5" width="459" height="231" rx="10" fill="#1e2030" stroke="#363a4f"/>
+  <text x="20" y="32" fill="#c6a0f6" font-size="15" font-weight="600">Without prefetch</text>
+  <text x="20" y="62" fill="#a5adcb" font-size="14">CPU</text>
+  <rect x="60" y="42" width="380" height="30" rx="4" fill="#24273a"/>
+  <rect x="61" y="42" width="48.7" height="30" rx="4" fill="#c6a0f6"/>
+  <text x="85.3" y="62" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <rect x="187.7" y="42" width="48.7" height="30" rx="4" fill="#c6a0f6"/>
+  <text x="212" y="62" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <rect x="314.3" y="42" width="48.7" height="30" rx="4" fill="#c6a0f6"/>
+  <text x="338.7" y="62" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">3</text>
+  <text x="20" y="96" fill="#a5adcb" font-size="14">GPU</text>
+  <rect x="60" y="76" width="380" height="30" rx="4" fill="#24273a"/>
+  <rect x="111.7" y="76" width="74" height="30" rx="4" fill="#f5bde6"/>
+  <text x="148.7" y="96" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <rect x="238.3" y="76" width="74" height="30" rx="4" fill="#f5bde6"/>
+  <text x="275.3" y="96" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <rect x="365" y="76" width="74" height="30" rx="4" fill="#f5bde6"/>
+  <text x="402" y="96" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">3</text>
+  <text x="20" y="138" fill="#c6a0f6" font-size="15" font-weight="600">With prefetch</text>
+  <text x="20" y="168" fill="#a5adcb" font-size="14">CPU</text>
+  <rect x="60" y="148" width="380" height="30" rx="4" fill="#24273a"/>
+  <rect x="61" y="148" width="48.7" height="30" rx="4" fill="#c6a0f6"/>
+  <text x="85.3" y="168" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <rect x="111.7" y="148" width="48.7" height="30" rx="4" fill="#c6a0f6"/>
+  <text x="136" y="168" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <rect x="187.7" y="148" width="48.7" height="30" rx="4" fill="#c6a0f6"/>
+  <text x="212" y="168" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">3</text>
+  <text x="20" y="202" fill="#a5adcb" font-size="14">GPU</text>
+  <rect x="60" y="182" width="380" height="30" rx="4" fill="#24273a"/>
+  <rect x="111.7" y="182" width="74" height="30" rx="4" fill="#f5bde6"/>
+  <text x="148.7" y="202" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <rect x="187.7" y="182" width="74" height="30" rx="4" fill="#f5bde6"/>
+  <text x="224.7" y="202" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <rect x="263.7" y="182" width="74" height="30" rx="4" fill="#f5bde6"/>
+  <text x="300.7" y="202" fill="#1e2030" font-size="14" font-weight="600" text-anchor="middle">3</text>
+</svg>

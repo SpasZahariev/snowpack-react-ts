@@ -3,6 +3,7 @@
 import { serve, build } from "bun";
 import { readFileSync, existsSync, watch, mkdirSync, rmSync } from "fs";
 import { join } from "path";
+import { renderPage } from "./pages";
 
 const PORT = 3000;
 const PUBLIC_DIR = join(process.cwd(), "public");
@@ -60,6 +61,7 @@ async function buildDev() {
     target: "browser",
     format: "iife",
     sourcemap: "inline",
+    loader: { ".md": "text" },
   });
 
   if (!result.success) {
@@ -144,15 +146,21 @@ const server = serve({
   async fetch(req) {
     const url = new URL(req.url);
 
+    // GitHub Pages redirects directories to a trailing slash; relative links rely on it
+    if (/^\/blog(\/[\w-]+)?$/.test(url.pathname)) {
+      return Response.redirect(`${url.pathname}/`, 301);
+    }
+
     // Serve the HTML with injected CSS and bundle script
-    if (url.pathname === "/" || url.pathname === "/index.html") {
-      let html = readFileSync(HTML_TEMPLATE, "utf-8");
-      // Inject CSS link
-      const cssLink = '  <link rel="stylesheet" href="/styles.css">\n</head>';
-      html = html.replace("</head>", cssLink);
-      // Inject bundle script
-      const scriptTag = '  <script src="/myMegaBundle.js"></script>\n</body>';
-      html = html.replace("</body>", scriptTag);
+    const blogMatch = url.pathname.match(/^\/blog\/(?:([\w-]+)\/)?$/);
+    if (url.pathname === "/" || url.pathname === "/index.html" || blogMatch) {
+      const slug = blogMatch?.[1];
+      let html = renderPage(readFileSync(HTML_TEMPLATE, "utf-8"), {
+        page: slug ? "post" : blogMatch ? "blog" : "home",
+        root: slug ? "../../" : blogMatch ? "../" : "",
+        slug,
+        title: slug ?? "Blog",
+      });
       // Inject hot reload script
       const hotReloadScript = `
   <script>

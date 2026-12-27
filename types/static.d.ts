@@ -18,3 +18,7 @@ declare module '*.jpeg' {
   const ref: string;
   export default ref;
 }
+declare module '*.md' {
+  const source: string;
+  export default source;
+}

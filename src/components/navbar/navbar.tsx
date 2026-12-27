@@ -2,7 +2,12 @@ import { useState, useEffect, useCallback } from 'react';
 import { Menu } from 'lucide-react';
 import SwipeableBottomDrawer from '../common/SwipeableBottomDrawer/SwipeableBottomDrawer';
 
-function NavBar() {
+interface Props {
+  /** Relative path to the site root; empty on the home page */
+  root?: string;
+}
+
+function NavBar({ root = '' }: Props) {
   const [visible, setVisible] = useState(true);
   const [prevScrollPos, setPrevScrollPos] = useState(0);
 
@@ -20,9 +25,10 @@ function NavBar() {
   }, [handleScroll]);
 
   const navItems = [
-    { label: 'Experience', id: 'experience' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Contact', id: 'contact' },
+    { label: 'Experience', href: `${root}#experience` },
+    { label: 'Skills', href: `${root}#skills` },
+    { label: 'Blog', href: `${root}blog/` },
+    { label: 'Contact', href: `${root}#contact` },
   ];
 
   return (
@@ -34,9 +40,9 @@ function NavBar() {
       <div className="flex items-center justify-between px-3 py-0.5 md:px-4 md:py-1">
         {/* Logo — compact on mobile to match hamburger; larger on md+ */}
         <a
-          href="#about"
+          href={`${root}#about`}
           className="group flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-pink transition-colors hover:border-pink/25 hover:bg-surface0/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink md:block md:h-auto md:w-auto md:rounded-none md:border-0 md:hover:border-transparent md:hover:bg-transparent"
-          title="Back to top"
+          title={root ? 'Home' : 'Back to top'}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -67,7 +73,7 @@ function NavBar() {
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={`#${item.id}`}
+              href={item.href}
               className="text-text cursor-pointer hover:bg-surface0 hover:text-pink px-3 py-2 rounded-md transition-colors no-underline"
             >
               {item.label}
@@ -77,7 +83,7 @@ function NavBar() {
 
         {/* Mobile menu */}
         <div className="md:hidden">
-          <SwipeableBottomDrawer>
+          <SwipeableBottomDrawer menuItems={navItems}>
             <Menu
               size={20}
               strokeWidth={1.75}

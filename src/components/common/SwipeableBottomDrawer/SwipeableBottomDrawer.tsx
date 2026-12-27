@@ -2,17 +2,12 @@ import { useState, ReactNode } from 'react';
 import { Drawer } from '../../ui';
 
 interface Props {
+  menuItems: { label: string; href: string }[];
   children: ReactNode;
 }
 
-function SwipeableBottomDrawer({ children }: Props) {
+function SwipeableBottomDrawer({ menuItems, children }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-  const menuItems = [
-    { label: 'Experience', id: 'experience' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Contact', id: 'contact' },
-  ];
 
   return (
     <>
@@ -45,7 +40,7 @@ function SwipeableBottomDrawer({ children }: Props) {
             {menuItems.map((item) => (
               <li key={item.label}>
                 <a
-                  href={`#${item.id}`}
+                  href={item.href}
                   onClick={() => setTimeout(() => setDrawerOpen(false), 100)}
                   className="block w-full py-2.5 pl-1 pr-2 text-left text-sm font-medium tracking-wide text-subtext1 no-underline transition-colors hover:text-pink active:bg-surface0/40"
                 >
