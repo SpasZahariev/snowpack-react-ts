@@ -6,7 +6,7 @@ This document provides essential context for AI agents working on this codebase.
 
 This is a **personal portfolio website** for Spas Zahariev, built with React 19 and TypeScript, using **Bun** as the runtime, package manager, and bundler, with **Tailwind CSS v4** for styling.
 
-**Live sections**: Introduction, About Me, Experience, Certifications, Skills, Featured Projects, Contact
+**Live sections**: Introduction, Experience, Featured Projects, Latest Posts, Skills, Certifications, Education, Contact
 
 ## Tech Stack
 
@@ -38,11 +38,13 @@ bun run lint         # Check formatting
 
 ```
 src/index.tsx              # Application entry point
-src/pages/app/App.tsx      # Main component (contains all sections)
+src/pages/app/App.tsx      # Home page (contains all sections)
+src/content/               # Page content: profile.ts, projects.ts, blog/*.md
 src/components/            # Reusable components
 src/components/ui/         # Shared UI components (Button, Chip, Drawer, IconLink)
 src/styles/globals.css     # Tailwind entry point with theme config
 scripts/build.ts           # Production build script
+scripts/pages.tsx          # Prerenders every page and the sitemap
 scripts/dev.ts             # Development server script
 public/index.html          # HTML template
 build/                     # Git submodule → github.com/SpasZahariev/spas-zahariev (GitHub Pages)
@@ -53,7 +55,7 @@ awesome-cv/                # Git submodule for generating the LaTeX resume
 
 ```
 ├── src/
-│   ├── index.tsx                    # Entry point, renders App with createRoot
+│   ├── index.tsx                    # Entry point, hydrates the prerendered page
 │   ├── styles/
 │   │   └── globals.css              # Tailwind CSS with theme configuration
 │   ├── pages/app/
@@ -68,12 +70,11 @@ awesome-cv/                # Git submodule for generating the LaTeX resume
 │       │   └── index.ts             # Barrel export
 │       ├── common/                  # Shared components
 │       │   ├── FadeInSection/       # Scroll-triggered animations
-│       │   └── SwipeableBottomDrawer/  # Mobile nav drawer
+│       │   └── MobileMenu/  # Mobile nav drawer
 │       ├── navbar/                  # Navigation bar
-│       ├── NqmeProject/             # Featured project
-│       ├── ProjectManagement/       # Featured project
-│       ├── Doily/                   # Featured project
-│       └── OtherProjects/           # Other projects showcase
+│       ├── ProjectCard/             # Card for every project
+│       ├── SystemsPanel/            # Work figures in the hero
+│       └── ParticlesBackground/     # Lazy-loaded decorative background
 ├── scripts/
 │   ├── build.ts                     # Bun + Tailwind build
 │   └── dev.ts                       # Dev server with Tailwind
@@ -81,7 +82,6 @@ awesome-cv/                # Git submodule for generating the LaTeX resume
 ├── optimised-images/                # Build-time image source
 ├── test/
 │   └── setup.ts                     # Test setup (jest-dom)
-├── tailwind.config.ts               # Tailwind configuration
 ├── postcss.config.js                # PostCSS configuration
 ├── build/                           # Production output (git submodule: spas-zahariev)
 └── awesome-cv/                      # LaTeX resume source (git submodule)
@@ -96,29 +96,13 @@ awesome-cv/                # Git submodule for generating the LaTeX resume
 
 This project uses **Tailwind CSS v4** with theme configuration in `src/styles/globals.css`:
 
-### Custom Colors (use as `text-{color}`, `bg-{color}`, etc.)
+The palette is Catppuccin Macchiato. Use the theme names as `text-{color}`, `bg-{color}`, etc.:
 
-```css
---color-whiteish: #f9f7f7;      /* Background */
---color-light-blue: #dbe2ef;    /* Accents */
---color-very-blue: #3f72af;     /* Links, highlights */
---color-dark-blue: #112d4e;     /* Primary text, headings */
---color-grayish: #707070;       /* Secondary text */
---color-almost-black: #242424;  /* Strong emphasis */
-```
+- Backgrounds: `base`, `mantle`, `crust`; borders: `surface0`, `surface1`, `surface2`
+- Text: `text` for headings, `subtext1` for body, `subtext0` for secondary
+- Accents: `pink` for actions, `mauve` for labels
 
-### Usage Examples
-
-```tsx
-// Colors
-<div className="bg-whiteish text-dark-blue">
-<span className="text-very-blue hover:text-dark-blue">
-
-// Custom components defined in globals.css
-<button className="btn-primary">Primary</button>
-<button className="btn-outline">Outline</button>
-<span className="chip">Badge</span>
-```
+`font-sans` is Open Sans and `font-mono` is JetBrains Mono, both self-hosted in `public/fonts/`.
 
 ## Component Patterns
 
@@ -140,8 +124,8 @@ function ComponentName({ title, onAction }: Props) {
   }, [onAction]);
 
   return (
-    <div className="p-4 bg-whiteish">
-      <h2 className="text-xl text-dark-blue font-semibold">{title}</h2>
+    <div className="p-4 bg-base">
+      <h2 className="text-xl text-text font-semibold">{title}</h2>
     </div>
   );
 }
@@ -165,7 +149,7 @@ import { Github, ExternalLink } from 'lucide-react';
 <Chip label="TypeScript" variant="outlined" />
 
 // Icon links
-<IconLink href="https://github.com/..." target="_blank">
+<IconLink href="https://github.com/..." target="_blank" label="GitHub">
   <Github size={24} />
 </IconLink>
 ```
@@ -176,7 +160,8 @@ import { Github, ExternalLink } from 'lucide-react';
 
 - Runs `scripts/dev.ts`
 - Builds Tailwind CSS to `.dev-build/styles.css`
-- Builds JS bundle to `.dev-build/myMegaBundle.js`
+- Builds JS bundle to `.dev-build/myMegaBundle.js` and `.dev-build/chunks/`
+- Prerenders the pages into `.dev-build/`
 - Serves on `http://localhost:3000`
 - Watches for file changes and rebuilds both CSS and JS
 
@@ -184,9 +169,9 @@ import { Github, ExternalLink } from 'lucide-react';
 
 - Runs `scripts/build.ts`
 - Builds minified Tailwind CSS to `build/styles.css`
-- Builds minified JS bundle to `build/myMegaBundle.js`
+- Builds minified JS bundle to `build/myMegaBundle.js`, with one chunk per page in `build/chunks/`
 - Copies images, fonts, and PDF to `build/`
-- Injects CSS and JS links into `index.html`
+- Prerenders the home and blog pages, and writes `sitemap.xml` (`scripts/pages.tsx`)
 - Clears `build/` contents but **never removes `build/.git`** so `build/` stays a **git submodule** of [spas-zahariev](https://github.com/SpasZahariev/spas-zahariev) (live site: `https://spaszahariev.github.io/spas-zahariev/`). After building, commit and push **inside `build/`** to publish.
 
 **Submodule setup (once):** `git submodule update --init --recursive` after clone; or `git submodule add https://github.com/SpasZahariev/spas-zahariev.git build` if not present.
@@ -217,25 +202,22 @@ test('describes what it tests', () => {
 
 ### Adding a New Section
 
-1. Add state: `const [isSectionVisible, setIsSectionVisible] = useState(false);`
-2. Add handler with `useCallback`
-3. Add section with `FadeInSection` wrapper
-4. Use Tailwind classes for all styling
+1. Put its content in `src/content/profile.ts`
+2. Add a `<Section>` in `App.tsx`; it handles the heading and the scroll animation
+3. Use Tailwind classes for all styling
+4. Markup must render the same on the server and in the browser: read `window` only in effects
 
-### Adding a New Featured Project
+### Adding a Project
 
-1. Create component in `src/components/ProjectName/`
-2. Use Lucide icons: `import { Github, ExternalLink } from 'lucide-react'`
-3. Use Chip component for technologies
-4. Use Tailwind classes for styling
-5. Add images to `optimised-images/lossful/images/project-name/`
+1. Add an entry to `FEATURED_PROJECTS` or `MORE_PROJECTS` in `src/content/projects.ts`
+2. Add each screenshot (16:9) to `public/images/projects/<project>/` as `<name>-480.webp`, `<name>-800.webp` and `<name>-1600.webp`
 
 ### Adding a Blog Post
 
 1. Create `src/content/blog/<slug>.md` with `title`, `date` (YYYY-MM-DD), `description` and optional comma-separated `tags` in the frontmatter
-2. Import it and add it to `SOURCES` in `src/content/blog/index.ts`
-3. Put images and SVG diagrams in `public/images/blog/` and embed them with `![alt text](../../images/blog/<name>.svg)`
-4. `bun run build` generates `/blog/<slug>/` with its own metadata (`scripts/pages.ts`)
+2. Put images and SVG diagrams in `public/images/blog/` and embed them with `![alt text](../../images/blog/<name>.svg)`
+3. Optional: a 1200x630 social card at `public/images/blog/cards/<slug>.png`
+4. `bun run build` generates `/blog/<slug>/` with its own metadata (`scripts/pages.tsx`)
 
 ### Adding Dependencies
 
@@ -248,7 +230,7 @@ bun add -d package-name       # Dev dependency
 
 ### React 19 Patterns
 
-- Uses `createRoot` (not `ReactDOM.render`)
+- Uses `hydrateRoot` on prerendered HTML
 - Functional components only
 - Use `useCallback` for stable function references
 - Use proper TypeScript interfaces (not `type Props = {}`)
@@ -257,7 +239,7 @@ bun add -d package-name       # Dev dependency
 
 - Theme configured in CSS file (`src/styles/globals.css`) using `@theme`
 - Custom colors defined as CSS variables (`--color-*`)
-- No `tailwind.config.ts` needed for basic configuration
+- There is no `tailwind.config.ts`
 
 ### Bun-Specific Behavior
 
@@ -283,7 +265,7 @@ bun add -d package-name       # Dev dependency
 ### Build Issues
 
 - Check Tailwind theme configuration in `src/styles/globals.css`
-- Verify color names match (e.g., `bg-whiteish` not `bg-white-ish`)
+- Verify color names match the `@theme` block
 - Check `@theme` block for proper CSS variable format
 
 ### Dev Server Issues

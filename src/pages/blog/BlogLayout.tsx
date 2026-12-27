@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import Footer from '../../components/Footer/Footer';
 import NavBar from '../../components/navbar/navbar';
 
 interface Props {
@@ -10,10 +11,17 @@ interface Props {
 function BlogLayout({ root, children }: Props) {
   return (
     <div>
-      <NavBar root={root} />
-      <main className="mx-auto max-w-3xl px-6 pt-24 pb-16 min-h-screen">
+      {/* The only interactive part of a blog page: src/index.tsx hydrates just this. */}
+      <div id="blog-nav" data-root={root}>
+        <NavBar root={root} />
+      </div>
+      <main
+        id="main"
+        className="mx-auto max-w-3xl px-6 pt-24 pb-16 min-h-screen"
+      >
         {children}
       </main>
+      <Footer root={root} />
     </div>
   );
 }

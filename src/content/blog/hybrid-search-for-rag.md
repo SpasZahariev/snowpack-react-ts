@@ -7,7 +7,7 @@ tags: RAG, Search, Python
 
 Retrieval-augmented generation has a simple outline: find the text relevant to a question, put it in the prompt, and let the model answer from it. If the right passage never reaches the prompt, the model cannot use it.
 
-Hybrid search is one way to improve that step. It runs two different searches over the same chunks and merges the results.
+Hybrid search is one way to improve that step. It runs two different searches over the same chunks and merges the results. My own RAG project, [RagPull](https://github.com/SpasZahariev/rag-pulled), only does the vector half so far, so these are also notes on what to add.
 
 ## The pipeline in short
 

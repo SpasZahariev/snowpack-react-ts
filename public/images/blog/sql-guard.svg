@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="456" viewBox="0 0 460 350" font-family="'Open Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c6a0f6"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="459" height="349" rx="10" fill="#1e2030" stroke="#363a4f"/>
+  <rect x="30" y="20" width="230" height="38" rx="8" fill="#363a4f" stroke="#5b6078"/>
+  <text x="145" y="44" fill="#cad3f5" font-size="15" font-weight="600" text-anchor="middle">SQL from the model</text>
+  <path d="M145 58 L145 78" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="30" y="80" width="230" height="54" rx="8" fill="#363a4f" stroke="#f5bde6"/>
+  <text x="145" y="103" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">1. Parser</text>
+  <text x="145" y="121" fill="#a5adcb" font-size="13" text-anchor="middle">one statement, and a query</text>
+  <path d="M145 134 L145 154" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="30" y="156" width="230" height="54" rx="8" fill="#363a4f" stroke="#f5bde6"/>
+  <text x="145" y="179" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">2. WITH check</text>
+  <text x="145" y="197" fill="#a5adcb" font-size="13" text-anchor="middle">ends in SELECT or VALUES</text>
+  <path d="M145 210 L145 230" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="30" y="232" width="230" height="54" rx="8" fill="#363a4f" stroke="#f5bde6"/>
+  <text x="145" y="255" fill="#f5bde6" font-size="15" font-weight="600" text-anchor="middle">3. DuckDB</text>
+  <text x="145" y="273" fill="#a5adcb" font-size="13" text-anchor="middle">read-only connection</text>
+  <path d="M145 286 L145 312" fill="none" stroke="#c6a0f6" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="145" y="331" fill="#cad3f5" font-size="14" font-weight="600" text-anchor="middle">up to 100 rows, as JSON</text>
+  <path d="M260 107 L352 107" fill="none" stroke="#5b6078" stroke-width="1.5"/>
+  <path d="M260 183 L352 183" fill="none" stroke="#5b6078" stroke-width="1.5"/>
+  <path d="M260 259 L352 259 L352 39 L264 39" fill="none" stroke="#5b6078" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="362" y="142" fill="#a5adcb" font-size="13">rejected:</text>
+  <text x="362" y="159" fill="#a5adcb" font-size="13">the reason</text>
+  <text x="362" y="176" fill="#a5adcb" font-size="13">goes back</text>
+</svg>

@@ -1,72 +1,38 @@
 import { useEffect, useRef, ReactNode } from 'react';
-import { createPortal } from 'react-dom';
 
 interface DrawerProps {
   open: boolean;
   onClose: () => void;
-  onOpen: () => void;
-  anchor?: 'bottom' | 'left' | 'right';
+  label: string;
   children: ReactNode;
 }
 
-export function Drawer({
-  open,
-  onClose,
-  anchor = 'bottom',
-  children,
-}: DrawerProps) {
-  const drawerRef = useRef<HTMLDivElement>(null);
+/** Bottom sheet on a native modal dialog, which handles Escape, focus trapping and focus restore. */
+export function Drawer({ open, onClose, label, children }: DrawerProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // Handle escape key
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) {
-        onClose();
-      }
-    };
-
-    if (open) {
-      document.addEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'hidden';
-    }
-
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', handleEscape);
+      dialog.close();
       document.body.style.overflow = '';
     };
-  }, [open, onClose]);
+  }, [open]);
 
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
-  if (!open || typeof document === 'undefined') return null;
-
-  const anchorClasses = {
-    bottom:
-      'bottom-0 left-0 right-0 w-full max-w-[100vw] rounded-t-xl border-t border-pink/15 bg-mantle/95 shadow-[0_-8px_32px_rgba(0,0,0,0.45)] backdrop-blur-md animate-slide-up',
-    left: 'top-0 bottom-0 left-0 w-64 max-w-[85vw]',
-    right: 'top-0 bottom-0 right-0 w-64 max-w-[85vw]',
-  };
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[100] bg-black/45 backdrop-blur-[2px] transition-opacity"
-      onClick={handleBackdropClick}
-      role="presentation"
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-label={label}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-x-0 top-auto bottom-0 m-0 w-full max-w-none rounded-t-xl border-0 border-t border-pink/15 bg-mantle p-0 text-text shadow-[0_-8px_32px_rgba(0,0,0,0.45)] backdrop:bg-black/60 motion-safe:open:animate-slide-up"
     >
-      <div
-        ref={drawerRef}
-        role="dialog"
-        aria-modal="true"
-        className={`fixed z-[101] ${anchorClasses[anchor]}`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {children}
-      </div>
-    </div>,
-    document.body,
+      {children}
+    </dialog>
   );
 }

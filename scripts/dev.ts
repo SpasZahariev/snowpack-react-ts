@@ -3,11 +3,9 @@
 import { serve, build } from "bun";
 import { readFileSync, existsSync, watch, mkdirSync, rmSync } from "fs";
 import { join } from "path";
-import { renderPage } from "./pages";
 
 const PORT = 3000;
 const PUBLIC_DIR = join(process.cwd(), "public");
-const HTML_TEMPLATE = join(PUBLIC_DIR, "index.html");
 const ENTRY_POINT = join(process.cwd(), "src", "index.tsx");
 const DEV_BUILD_DIR = join(process.cwd(), ".dev-build");
 const CSS_INPUT = join(process.cwd(), "src", "styles", "globals.css");
@@ -57,11 +55,13 @@ async function buildDev() {
   console.log("Building for development...");
   const result = await build({
     entrypoints: [ENTRY_POINT],
+    outdir: DEV_BUILD_DIR,
+    naming: { entry: "myMegaBundle.js", chunk: "chunks/[name]-[hash].js" },
     minify: false,
+    splitting: true,
     target: "browser",
-    format: "iife",
+    format: "esm",
     sourcemap: "inline",
-    loader: { ".md": "text" },
   });
 
   if (!result.success) {
@@ -69,27 +69,24 @@ async function buildDev() {
     result.logs.forEach((log) => console.error(log));
     return false;
   }
-  
-  // Write bundle to dev build directory
-  if (result.outputs && result.outputs.length > 0) {
-    const bundlePath = join(DEV_BUILD_DIR, "myMegaBundle.js");
-    const bundleContent = await result.outputs[0].arrayBuffer();
-    await Bun.write(bundlePath, bundleContent);
-    
-    // Also write source map if available
-    if (result.outputs.length > 1) {
-      const mapPath = join(DEV_BUILD_DIR, "myMegaBundle.js.map");
-      const mapContent = await result.outputs[1].arrayBuffer();
-      await Bun.write(mapPath, mapContent);
-    }
-  }
-  
+
   console.log("Build complete");
   return true;
 }
 
+// Prerender in a new process: this one would keep serving the components it first imported
+async function buildPages() {
+  const { exitCode } = Bun.spawnSync({
+    cmd: [process.execPath, join(import.meta.dir, "pages.tsx"), DEV_BUILD_DIR],
+    stdout: "inherit",
+    stderr: "inherit",
+  });
+  if (exitCode !== 0) console.error("Prerendering failed");
+}
+
 // Initial build
 await buildDev();
+await buildPages();
 
 // Track SSE clients for hot reload
 const sseClients: Set<ReadableStreamDefaultController> = new Set();
@@ -121,7 +118,7 @@ watch(join(process.cwd(), "src"), { recursive: true }, (eventType, filename) => 
     console.log(`File changed: ${filename}`);
     debounceRebuild(async () => {
       // Rebuild both JS and CSS since Tailwind scans JS files for classes
-      await Promise.all([buildDev(), buildCSS()]);
+      await Promise.all([buildDev(), buildCSS(), buildPages()]);
       notifyReload();
       console.log("✅ Rebuild complete, browser notified");
     });
@@ -133,6 +130,7 @@ watch(PUBLIC_DIR, { recursive: true }, (eventType, filename) => {
   if (filename) {
     console.log(`Public file changed: ${filename}`);
     debounceRebuild(async () => {
+      await buildPages();
       notifyReload();
       console.log("✅ Browser notified of public file change");
     });
@@ -151,16 +149,10 @@ const server = serve({
       return Response.redirect(`${url.pathname}/`, 301);
     }
 
-    // Serve the HTML with injected CSS and bundle script
-    const blogMatch = url.pathname.match(/^\/blog\/(?:([\w-]+)\/)?$/);
-    if (url.pathname === "/" || url.pathname === "/index.html" || blogMatch) {
-      const slug = blogMatch?.[1];
-      let html = renderPage(readFileSync(HTML_TEMPLATE, "utf-8"), {
-        page: slug ? "post" : blogMatch ? "blog" : "home",
-        root: slug ? "../../" : blogMatch ? "../" : "",
-        slug,
-        title: slug ?? "Blog",
-      });
+    // Serve the prerendered pages
+    const pagePath = join(DEV_BUILD_DIR, url.pathname, "index.html");
+    if (url.pathname === "/" || (/^\/blog\/(?:[\w-]+\/)?$/.test(url.pathname) && existsSync(pagePath))) {
+      let html = readFileSync(pagePath, "utf-8");
       // Inject hot reload script
       const hotReloadScript = `
   <script>
@@ -221,24 +213,12 @@ const server = serve({
       }
     }
 
-    // Serve the bundle
-    if (url.pathname === "/myMegaBundle.js") {
-      const bundlePath = join(DEV_BUILD_DIR, "myMegaBundle.js");
+    // Serve the bundle and its chunks
+    if (/^\/(myMegaBundle|chunks\/[\w-]+)\.js$/.test(url.pathname)) {
+      const bundlePath = join(DEV_BUILD_DIR, url.pathname);
       if (existsSync(bundlePath)) {
-        const file = Bun.file(bundlePath);
-        return new Response(file, {
+        return new Response(Bun.file(bundlePath), {
           headers: { "Content-Type": "application/javascript" },
-        });
-      }
-    }
-
-    // Serve source maps
-    if (url.pathname === "/myMegaBundle.js.map") {
-      const mapPath = join(DEV_BUILD_DIR, "myMegaBundle.js.map");
-      if (existsSync(mapPath)) {
-        const file = Bun.file(mapPath);
-        return new Response(file, {
-          headers: { "Content-Type": "application/json" },
         });
       }
     }

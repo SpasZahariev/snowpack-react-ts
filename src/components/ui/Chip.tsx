@@ -12,7 +12,7 @@ export function Chip({
   ...props
 }: ChipProps) {
   const baseClasses =
-    'inline-flex items-center px-3 py-1 text-xs rounded-full mr-2 mb-2';
+    'inline-flex items-center px-3 py-1 text-[0.8rem] rounded-full mr-2 mb-2';
   const variantClasses =
     variant === 'outlined'
       ? 'border border-mauve text-mauve'

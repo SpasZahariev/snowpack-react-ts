@@ -1,9 +1,8 @@
 #!/usr/bin/env bun
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, cpSync, rmSync } from "fs";
+import { existsSync, mkdirSync, readdirSync, cpSync, rmSync } from "fs";
 import { join } from "path";
-import { POSTS } from "../src/content/blog";
-import { renderPage } from "./pages";
+import { writePages } from "./pages";
 
 const BUILD_DIR = join(process.cwd(), "build");
 
@@ -18,7 +17,6 @@ function cleanBuildDirPreservingGit(dir: string) {
 const PUBLIC_DIR = join(process.cwd(), "public");
 const OPTIMISED_IMAGES_DIR = join(process.cwd(), "optimised-images", "lossful", "images");
 const ENTRY_POINT = join(process.cwd(), "src", "index.tsx");
-const HTML_TEMPLATE = join(PUBLIC_DIR, "index.html");
 const CSS_INPUT = join(process.cwd(), "src", "styles", "globals.css");
 const CSS_OUTPUT = join(BUILD_DIR, "styles.css");
 // Run Tailwind CLI with Node when available: see scripts/dev.ts.
@@ -57,40 +55,22 @@ console.log("Tailwind CSS built successfully");
 
 console.log("Building bundle with Bun...");
 
-// Build the bundle using Bun's native bundler
-const OUTPUT_BUNDLE = join(BUILD_DIR, "myMegaBundle.js");
-
-// Build the bundle - Bun will create outputs we can read
+// The entry keeps a fixed name; pages and heavy libraries are split into hashed chunks.
 const buildResult = await Bun.build({
   entrypoints: [ENTRY_POINT],
+  outdir: BUILD_DIR,
+  naming: { entry: "myMegaBundle.js", chunk: "chunks/[name]-[hash].js" },
   minify: true,
+  splitting: true,
   target: "browser",
-  format: "iife",
+  format: "esm",
   sourcemap: "none",
-  loader: { ".md": "text" },
+  define: { "process.env.NODE_ENV": '"production"' },
 });
 
 if (!buildResult.success) {
   console.error("Build failed:");
   buildResult.logs.forEach((log) => console.error(log));
-  process.exit(1);
-}
-
-// Write the bundle to the output file
-if (buildResult.outputs && buildResult.outputs.length > 0) {
-  const output = buildResult.outputs[0];
-  // Get the bundle content as a blob/arrayBuffer
-  const bundleContent = await output.arrayBuffer();
-  await Bun.write(OUTPUT_BUNDLE, bundleContent);
-  console.log(`Bundle written to: ${OUTPUT_BUNDLE}`);
-} else {
-  console.error("Error: No output files from Bun.build");
-  process.exit(1);
-}
-
-// Verify the bundle was created
-if (!existsSync(OUTPUT_BUNDLE)) {
-  console.error(`Error: Bundle file not created at ${OUTPUT_BUNDLE}`);
   process.exit(1);
 }
 
@@ -140,7 +120,9 @@ if (existsSync(robotsSource)) {
   cpSync(robotsSource, join(BUILD_DIR, "robots.txt"));
 }
 
-// Copy other public assets (fonts, etc.)
+cpSync(join(PUBLIC_DIR, "fonts"), join(BUILD_DIR, "fonts"), { recursive: true });
+
+// Fonts of the 2021 portfolio
 const fontFiles = ["Camcorder-Regular.woff2", "cozette_bitmap.ttf", "kongtext.ttf"];
 for (const font of fontFiles) {
   const fontPath = join(PUBLIC_DIR, font);
@@ -157,35 +139,7 @@ if (existsSync(legacySource)) {
   console.log("2021 portfolio copied successfully");
 }
 
-// Read HTML template
-if (!existsSync(HTML_TEMPLATE)) {
-  console.error(`Error: HTML template not found at ${HTML_TEMPLATE}`);
-  process.exit(1);
-}
-
-const template = readFileSync(HTML_TEMPLATE, "utf-8");
-
-function writePage(dir: string, html: string) {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), html, "utf-8");
-}
-
-writePage(BUILD_DIR, renderPage(template, { page: "home", root: "" }));
-writePage(
-  join(BUILD_DIR, "blog"),
-  renderPage(template, {
-    page: "blog",
-    root: "../",
-    title: "Blog",
-    description: "Programming notes and learnings by Spas Zahariev",
-  }),
-);
-for (const { slug, title, description } of POSTS) {
-  writePage(
-    join(BUILD_DIR, "blog", slug),
-    renderPage(template, { page: "post", root: "../../", slug, title, description }),
-  );
-}
+writePages(BUILD_DIR);
 
 console.log("HTML generated successfully");
 console.log(`\nBuild complete! Output directory: ${BUILD_DIR}`);

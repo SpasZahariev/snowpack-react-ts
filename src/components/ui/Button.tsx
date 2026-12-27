@@ -6,6 +6,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   href?: string;
   target?: string;
+  rel?: string;
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
